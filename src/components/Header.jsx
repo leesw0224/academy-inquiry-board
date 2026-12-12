@@ -1,7 +1,10 @@
 import { Link, useLocation } from 'react-router-dom'
+import { useAuth } from '../hooks/useAuth'
 import Button from './Button'
 
-export default function Header({ isAuthed, onLogout }) {
+export default function Header() {
+  // props로 받지 않고 전역 Context에서 로그인 상태를 바로 읽는다
+  const { isAuthed, user, signOut } = useAuth()
   const location = useLocation()
 
   const navLinkStyle = (path) => ({
@@ -36,9 +39,12 @@ export default function Header({ isAuthed, onLogout }) {
           <Link to="/inquiries" style={navLinkStyle('/inquiries')}>상담 목록</Link>
           <Link to="/inquiries/new" style={navLinkStyle('/inquiries/new')}>+ 신규 등록</Link>
           {isAuthed ? (
-            <Button variant="secondary" onClick={onLogout} style={{ padding: '6px 12px', fontSize: '13px' }}>
-              로그아웃
-            </Button>
+            <>
+              <span style={{ color: '#64748b', fontSize: '12px' }}>{user?.email}</span>
+              <Button variant="secondary" onClick={signOut} style={{ padding: '6px 12px', fontSize: '13px' }}>
+                로그아웃
+              </Button>
+            </>
           ) : (
             <Link to="/login" style={navLinkStyle('/login')}>로그인</Link>
           )}
